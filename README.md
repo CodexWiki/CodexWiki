@@ -1,16 +1,20 @@
-## Hi there 👋
+# CodexWiki
 
-<!--
-**CodexWiki/CodexWiki** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+轻量、可加密、文件优先的 PHP Wiki 引擎。  
+A lightweight, encryptable, file-first PHP wiki engine.
 
-Here are some ideas to get you started:
+本仓库只放纯净版源码，企业版不公开。  
+This repository ships the pure edition only. The enterprise edition is not published.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 文档 / Documentation
+
+- [中文说明 / Chinese README](README.zh-CN.md)
+- [English README](README.en.md)
+
+## 快速入口 / Quick links
+
+- 安装 / Install: `install.php`
+- 统一 API / Unified API: `/api.php`
+- API 文档 / API docs: [docs/api.md](docs/api.md)
+- 安全策略 / Security: [SECURITY.md](SECURITY.md)
+- 许可证 / License: [LICENSE](LICENSE) (GPL-3.0)

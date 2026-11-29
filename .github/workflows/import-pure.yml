@@ -1,0 +1,45 @@
+name: Import pure edition
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip import]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download and extract pure package
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 5 -o /tmp/codexwiki-pure.zip \
+            'https://aka.doubaocdn.com/s/mtsTZosYMu'
+          unzip -q /tmp/codexwiki-pure.zip -d /tmp/codexwiki-pure
+          SRC="$(find /tmp/codexwiki-pure -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -f "$SRC/api.php"
+          rsync -a \
+            --exclude='README.md' \
+            --exclude='README.zh-CN.md' \
+            --exclude='README.en.md' \
+            --exclude='.github/' \
+            "$SRC/" .
+
+      - name: Commit imported source
+        run: |
+          set -euo pipefail
+          git config user.name 'CodexWiki Bot'
+          git config user.email 'bot@codexwiki.local'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m '[skip import] Import pure edition beta.53'
+          git push
