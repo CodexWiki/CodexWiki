@@ -1,0 +1,20 @@
+{
+  "name": "DataExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "条形图与进度计量",
+  "enabled": true,
+  "tags": [
+    [
+      "bars",
+      "DataExt::tagBars"
+    ],
+    [
+      "meter",
+      "DataExt::tagMeter"
+    ]
+  ],
+  "parserFunctions": []
+}

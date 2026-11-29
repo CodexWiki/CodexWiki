@@ -1,0 +1,11 @@
+{
+  "engine": "codexwiki",
+  "name": "LinkCard",
+  "version": "1.0.0",
+  "type": "parserhook",
+  "description": "站外链接卡片：<linkcard url=\"https://…\" title=\"…\">描述</linkcard>",
+  "requires": {"codexwiki": ">=1.0.0-alpha"},
+  "autoload": {"LinkCard": "LinkCard.php"},
+  "hooks": {"parser.firstCallInit": [["LinkCard::init", 10]]},
+  "resources": {"styles": ["css/link-card.css"]}
+}

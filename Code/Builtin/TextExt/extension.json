@@ -1,0 +1,24 @@
+{
+  "name": "TextExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "段落排版：居中、缩进、小字",
+  "enabled": true,
+  "tags": [
+    [
+      "center",
+      "TextExt::tagCenter"
+    ],
+    [
+      "indent",
+      "TextExt::tagIndent"
+    ],
+    [
+      "small",
+      "TextExt::tagSmall"
+    ]
+  ],
+  "parserFunctions": []
+}

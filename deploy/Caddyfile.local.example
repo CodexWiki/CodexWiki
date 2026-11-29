@@ -1,0 +1,22 @@
+{
+	local_certs
+	admin off
+	auto_https disable_redirects
+}
+
+https://localhost:8443, https://127.0.0.1:8443 {
+	tls internal
+	encode gzip
+
+	reverse_proxy 127.0.0.1:8082 {
+		header_up X-Forwarded-Proto https
+		header_up Host {host}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+}

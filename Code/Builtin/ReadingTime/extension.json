@@ -1,0 +1,39 @@
+{
+  "engine": "codexwiki",
+  "name": "ReadingTime",
+  "version": "1.0.0",
+  "type": "parserhook",
+  "description": "正文末尾标注字数与预计阅读时长，另提供 {{#readtime:文本}}",
+  "requires": {
+    "codexwiki": ">=1.0.0-alpha"
+  },
+  "autoload": {
+    "ReadingTime": "ReadingTime.php"
+  },
+  "hooks": {
+    "page.beforeRender": [
+      [
+        "ReadingTime::onBeforeRender",
+        60
+      ]
+    ],
+    "parser.firstCallInit": [
+      [
+        "ReadingTime::onParserInit",
+        10
+      ]
+    ]
+  },
+  "messages": {
+    "zh-hans": {
+      "readtime.chars": "全文约 %d 字",
+      "readtime.minutes": "阅读约 %d 分钟",
+      "readtime.label": "阅读提示"
+    },
+    "en": {
+      "readtime.chars": "%d characters",
+      "readtime.minutes": "about %d min read",
+      "readtime.label": "Reading time"
+    }
+  }
+}

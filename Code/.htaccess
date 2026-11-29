@@ -1,0 +1,2 @@
+# 代码目录禁止直连：install.php / health 体检等只允许经入口路由访问
+Require all denied

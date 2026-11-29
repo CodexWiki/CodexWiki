@@ -1,0 +1,20 @@
+{
+  "name": "ListExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "勾选清单与编号清单",
+  "enabled": true,
+  "tags": [
+    [
+      "checklist",
+      "ListExt::tagChecklist"
+    ],
+    [
+      "numbered",
+      "ListExt::tagNumbered"
+    ]
+  ],
+  "parserFunctions": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "AdvancedSyntax",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "信息卡片、树形、溯源引用、脚注、多语言并行五种扩展语法",
+  "hooks": [
+    ["RenderWikiText", "CodexAdvancedSyntax::onRenderText", 10],
+    ["RenderHtml", "CodexAdvancedSyntax::onRenderHtml", 10]
+  ]
+}

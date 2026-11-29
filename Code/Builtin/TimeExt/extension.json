@@ -1,0 +1,18 @@
+{
+  "name": "TimeExt",
+  "type": "parserhook",
+  "version": "0.1.0",
+  "author": "CodexWiki",
+  "license": "GPL-2.0-or-later",
+  "description": "时间类排版：竖向时间轴、月历、距今天数、倒计时、进度条",
+  "enabled": true,
+  "hooks": [],
+  "parserFunctions": [],
+  "tags": [
+    ["timeline", "TimeExt::tagTimeline"],
+    ["calendar", "TimeExt::tagCalendar"],
+    ["since", "TimeExt::tagSince"],
+    ["countdown", "TimeExt::tagCountdown"],
+    ["progress", "TimeExt::tagProgress"]
+  ]
+}

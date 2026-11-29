@@ -1,0 +1,12 @@
+{
+  "engine": "codexwiki",
+  "name": "PageTrail",
+  "version": "1.0.0",
+  "type": "general",
+  "description": "页面顶部面包屑：首页 / 命名空间 / 词条",
+  "requires": {"codexwiki": ">=1.0.0-alpha"},
+  "autoload": {"PageTrail": "PageTrail.php"},
+  "hooks": {"page.beforeRender": [["PageTrail::onBeforeRender", 10]]},
+  "resources": {"styles": ["css/page-trail.css"]},
+  "messages": {"zh-hans": {"trail.home": "首页"}, "en": {"trail.home": "Home"}}
+}

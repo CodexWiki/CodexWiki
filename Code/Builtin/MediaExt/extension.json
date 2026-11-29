@@ -1,0 +1,24 @@
+{
+  "name": "MediaExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "配图、音频、视频",
+  "enabled": true,
+  "tags": [
+    [
+      "figure",
+      "MediaExt::tagFigure"
+    ],
+    [
+      "audio",
+      "MediaExt::tagAudio"
+    ],
+    [
+      "video",
+      "MediaExt::tagVideo"
+    ]
+  ],
+  "parserFunctions": []
+}

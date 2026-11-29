@@ -1,0 +1,18 @@
+{
+  "name": "HelloExt",
+  "type": "parserhook",
+  "version": "1.0.0",
+  "author": "HXS",
+  "license": "GPL-2.0-or-later",
+  "description": "HelloExt：AfterRender 标记、解析器函数 {{#hello:}}、标签 <badge>",
+  "enabled": true,
+  "hooks": [
+    ["AfterRender", "HelloExt::onAfterRender", 20]
+  ],
+  "parserFunctions": [
+    ["hello", "HelloExt::fnHello"]
+  ],
+  "tags": [
+    ["badge", "HelloExt::tagBadge"]
+  ]
+}

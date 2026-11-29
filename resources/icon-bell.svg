@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Grafika (https://www.grafika.cc/) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" id="Notifications">
+	<path transform="matrix(0.025000000372529, 0, 0, 0.025000000372529, 0, 24)" d="M160 -200 L160 -280 L240 -280 L240 -560 Q240 -643 290 -707.5 Q340 -772 420 -792 L420 -820 Q420 -845 437.5 -862.5 Q455 -880 480 -880 Q505 -880 522.5 -862.5 Q540 -845 540 -820 L540 -792 Q620 -772 670 -707.5 Q720 -643 720 -560 L720 -280 L800 -280 L800 -200 L160 -200 Z L160 -200 Z M480 -80 Q447 -80 423.5 -103.5 Q400 -127 400 -160 L560 -160 Q560 -127 536.5 -103.5 Q513 -80 480 -80 Z M320 -280 L640 -280 L640 -560 Q640 -626 593 -673 Q546 -720 480 -720 Q414 -720 367 -673 Q320 -626 320 -560 L320 -280 Z" id="路径" style="fill:#6D6A6A;" />
+</svg>

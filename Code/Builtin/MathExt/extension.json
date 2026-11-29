@@ -1,0 +1,21 @@
+{
+  "name": "MathExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "公式展示与四则运算求值",
+  "enabled": true,
+  "tags": [
+    [
+      "formula",
+      "MathExt::tagFormula"
+    ]
+  ],
+  "parserFunctions": [
+    [
+      "calc",
+      "MathExt::fnCalc"
+    ]
+  ]
+}

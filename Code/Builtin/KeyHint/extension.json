@@ -1,0 +1,31 @@
+{
+  "engine": "codexwiki",
+  "name": "KeyHint",
+  "version": "1.0.0",
+  "type": "parserhook",
+  "description": "快捷键排版：<key> 与 <keycombo>，附带独立样式资源",
+  "requires": {
+    "codexwiki": ">=1.0.0-alpha"
+  },
+  "autoload": {
+    "KeyHint": "KeyHint.php"
+  },
+  "hooks": {
+    "parser.firstCallInit": [
+      [
+        "KeyHint::init",
+        10
+      ]
+    ]
+  },
+  "resources": {
+    "styles": [
+      "css/keyhint.css"
+    ]
+  },
+  "messages": {
+    "zh-hans": {
+      "keyhint.join": "+"
+    }
+  }
+}

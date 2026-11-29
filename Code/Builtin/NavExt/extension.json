@@ -1,0 +1,24 @@
+{
+  "name": "NavExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "面包屑、页内锚点、跳转按钮",
+  "enabled": true,
+  "tags": [
+    [
+      "breadcrumb",
+      "NavExt::tagBreadcrumb"
+    ],
+    [
+      "anchor",
+      "NavExt::tagAnchor"
+    ],
+    [
+      "jump",
+      "NavExt::tagJump"
+    ]
+  ],
+  "parserFunctions": []
+}

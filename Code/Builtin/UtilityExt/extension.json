@@ -1,0 +1,32 @@
+{
+  "name": "UtilityExt",
+  "type": "parserhook",
+  "version": "0.1.0",
+  "author": "CodexWiki",
+  "license": "GPL-2.0-or-later",
+  "description": "通用排版扩展：9 个解析器函数（count/upper/pad/formatnum/plural/time/anchorencode/urlencode/repeat）与 7 个标签（kbd/mark/abbr/steps/keyvalue/compare/chart）",
+  "enabled": true,
+  "hooks": [
+    ["BeforeRender", "UtilityExt::onBeforeRender", 30]
+  ],
+  "parserFunctions": [
+    ["count", "UtilityExt::fnCount"],
+    ["upper", "UtilityExt::fnUpper"],
+    ["pad", "UtilityExt::fnPad"],
+    ["formatnum", "UtilityExt::fnFormatNum"],
+    ["plural", "UtilityExt::fnPlural"],
+    ["time", "UtilityExt::fnTime"],
+    ["anchorencode", "UtilityExt::fnAnchorEncode"],
+    ["urlencode", "UtilityExt::fnUrlEncode"],
+    ["repeat", "UtilityExt::fnRepeat"]
+  ],
+  "tags": [
+    ["kbd", "UtilityExt::tagKbd"],
+    ["mark", "UtilityExt::tagMark"],
+    ["abbr", "UtilityExt::tagAbbr"],
+    ["steps", "UtilityExt::tagSteps"],
+    ["keyvalue", "UtilityExt::tagKeyvalue"],
+    ["compare", "UtilityExt::tagCompare"],
+    ["chart", "UtilityExt::tagChart"]
+  ]
+}

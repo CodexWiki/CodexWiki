@@ -1,0 +1,20 @@
+/* 参数设置页：首次进入时显示一次骨架，约 450ms 后自动结束，不锁表单、不重载页面 */
+.cw-form-init .mw-form-table input.mw-input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+.cw-form-init .mw-form-table select.mw-select,
+.cw-form-init .mw-form-table textarea.mw-textarea {
+  background-color: var(--skeleton-base, var(--bg-hover, #eaecf0)) !important;
+  background-image: linear-gradient(135deg, var(--skeleton-stripe, var(--bg-subtle, #f8f9fa)) 25%, transparent 25%, transparent 50%, var(--skeleton-stripe, var(--bg-subtle, #f8f9fa)) 50%, var(--skeleton-stripe, var(--bg-subtle, #f8f9fa)) 75%, transparent 75%, transparent) !important;
+  background-size: 1.4285714em 1.4285714em !important;
+  animation: cw-form-stripes 650ms linear infinite !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent !important;
+  pointer-events: none !important;
+}
+.cw-form-init .mw-form-table select.mw-select { appearance: none; -webkit-appearance: none; }
+.cw-form-init .mw-btn-primary { opacity: .55; cursor: progress; }
+@keyframes cw-form-stripes {
+  0% { background-position: -1.4285714em 0; }
+  100% { background-position: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cw-form-init .mw-form-table input.mw-input, .cw-form-init .mw-form-table select.mw-select, .cw-form-init .mw-form-table textarea.mw-textarea { animation: none !important; } }

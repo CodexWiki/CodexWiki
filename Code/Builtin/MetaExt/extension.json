@@ -1,0 +1,25 @@
+{
+  "name": "MetaExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "元数据表、阅读时长、字数统计",
+  "enabled": true,
+  "tags": [
+    [
+      "meta",
+      "MetaExt::tagMeta"
+    ],
+    [
+      "reading",
+      "MetaExt::tagReading"
+    ]
+  ],
+  "parserFunctions": [
+    [
+      "words",
+      "MetaExt::fnWords"
+    ]
+  ]
+}

@@ -1,0 +1,3 @@
+# 扩展已经搬到项目根目录的 extensions/ 下
+# core/ 默认加载，optional/ 默认不加载（管理员在 /?r=extensions 里开）
+Require all denied

@@ -1,0 +1,10 @@
+{
+  "name": "ParserFunctions",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "{{#if:}}、{{#ifeq:}}、{{#expr:}}、{{#switch:}} 与 <note>/<warning>/<tip>/<quote>/<code> 标签",
+  "hooks": [],
+  "builtin": true
+}

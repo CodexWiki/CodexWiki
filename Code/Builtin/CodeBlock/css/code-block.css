@@ -1,0 +1,5 @@
+.cw-codeblock{border:1px solid rgba(0,0,0,.16);border-radius:6px;overflow:hidden;margin:12px 0;background:rgba(0,0,0,.035)}
+.cw-codeblock-bar{display:flex;gap:10px;align-items:center;padding:4px 10px;font-size:11px;border-bottom:1px solid rgba(0,0,0,.12);opacity:.8}
+.cw-codeblock-lang{text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.cw-codeblock-title{opacity:.8}
+.cw-codeblock pre{margin:0;padding:10px 12px;overflow:auto;font-size:13px;line-height:1.6}

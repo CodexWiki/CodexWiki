@@ -1,0 +1,6 @@
+.cw-linkcard{display:block;border:1px solid rgba(0,0,0,.16);border-left:3px solid rgba(0,0,0,.55);border-radius:6px;padding:9px 12px;margin:12px 0;text-decoration:none}
+.cw-linkcard:hover{background:rgba(0,0,0,.03)}
+.cw-linkcard-site{display:block;font-size:11px;opacity:.6;text-transform:lowercase}
+.cw-linkcard-title{display:block;font-weight:700;margin:2px 0;color:inherit}
+.cw-linkcard-desc{display:block;font-size:13px;opacity:.8;line-height:1.6}
+.cw-linkcard-error{color:#b00;font-size:13px}

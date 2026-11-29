@@ -1,0 +1,20 @@
+{
+  "name": "StatusExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "状态点与运行时长",
+  "enabled": true,
+  "tags": [
+    [
+      "status",
+      "StatusExt::tagStatus"
+    ],
+    [
+      "uptime",
+      "StatusExt::tagUptime"
+    ]
+  ],
+  "parserFunctions": []
+}

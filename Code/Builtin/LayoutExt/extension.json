@@ -1,0 +1,20 @@
+{
+  "name": "LayoutExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "多栏布局与分隔线",
+  "enabled": true,
+  "tags": [
+    [
+      "cols",
+      "LayoutExt::tagCols"
+    ],
+    [
+      "divider",
+      "LayoutExt::tagDivider"
+    ]
+  ],
+  "parserFunctions": []
+}

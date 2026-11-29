@@ -1,0 +1,24 @@
+{
+  "name": "CodeExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "终端块、文件块、行内代码",
+  "enabled": true,
+  "tags": [
+    [
+      "terminal",
+      "CodeExt::tagTerminal"
+    ],
+    [
+      "file",
+      "CodeExt::tagFile"
+    ],
+    [
+      "codeline",
+      "CodeExt::tagCodeLine"
+    ]
+  ],
+  "parserFunctions": []
+}

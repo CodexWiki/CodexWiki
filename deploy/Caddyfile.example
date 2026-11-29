@@ -1,0 +1,15 @@
+wiki.example.com {
+	encode gzip
+
+	reverse_proxy 127.0.0.1:8082 {
+		header_up X-Forwarded-Proto https
+		header_up Host {host}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+}

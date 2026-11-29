@@ -1,0 +1,43 @@
+{
+  "name": "UiExt",
+  "type": "parserhook",
+  "version": "0.1.0",
+  "author": "CodexWiki",
+  "license": "GPL-2.0-or-later",
+  "description": "排版组件：标签页、数据卡、星级、引用卡、网格，纯内联样式",
+  "enabled": true,
+  "hooks": [
+    [
+      "AfterRender",
+      "UiExt::onRenderHtml",
+      40
+    ]
+  ],
+  "parserFunctions": [],
+  "tags": [
+    [
+      "tabs",
+      "UiExt::tagTabs"
+    ],
+    [
+      "stat",
+      "UiExt::tagStat"
+    ],
+    [
+      "statgroup",
+      "UiExt::tagStatGroup"
+    ],
+    [
+      "rating",
+      "UiExt::tagRating"
+    ],
+    [
+      "quote-card",
+      "UiExt::tagQuoteCard"
+    ],
+    [
+      "grid",
+      "UiExt::tagGrid"
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+# 皮肤 PHP 模板禁止直连，CSS/JS/图片继续放行
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>

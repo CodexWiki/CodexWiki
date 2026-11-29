@@ -1,0 +1,16 @@
+{
+  "name": "MWCompat",
+  "engine": "codexwiki",
+  "type": "parserhook",
+  "version": "1.0.0",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-3.0-or-later",
+  "enabled": true,
+  "autoload": {
+    "MWCompat": "MWCompat.php"
+  },
+  "functions": [
+    "MWCompat::boot"
+  ],
+  "hooks": []
+}

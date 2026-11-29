@@ -1,0 +1,12 @@
+{
+  "engine": "codexwiki",
+  "name": "AutoToc",
+  "version": "1.0.0",
+  "type": "general",
+  "description": "正文标题达到 3 个时自动生成目录，并补齐锚点",
+  "requires": {"codexwiki": ">=1.0.0-alpha"},
+  "autoload": {"AutoToc": "AutoToc.php"},
+  "hooks": {"page.beforeRender": [["AutoToc::onBeforeRender", 30]]},
+  "resources": {"styles": ["css/auto-toc.css"]},
+  "messages": {"zh-hans": {"toc.title": "目录"}, "en": {"toc.title": "Contents"}}
+}

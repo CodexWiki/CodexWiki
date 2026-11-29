@@ -1,0 +1,11 @@
+{
+  "engine": "codexwiki",
+  "name": "CodeBlock",
+  "version": "1.0.0",
+  "type": "parserhook",
+  "description": "带语言标签与标题的代码块：<codeblock lang=\"php\" title=\"示例\">…</codeblock>",
+  "requires": {"codexwiki": ">=1.0.0-alpha"},
+  "autoload": {"CodeBlock": "CodeBlock.php"},
+  "hooks": {"parser.firstCallInit": [["CodeBlock::init", 10]]},
+  "resources": {"styles": ["css/code-block.css"]}
+}

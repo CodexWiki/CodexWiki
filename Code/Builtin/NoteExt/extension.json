@@ -1,0 +1,28 @@
+{
+  "name": "NoteExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "状态提示：成功 / 危险 / 说明 / 待办",
+  "enabled": true,
+  "tags": [
+    [
+      "success",
+      "NoteExt::tagSuccess"
+    ],
+    [
+      "danger",
+      "NoteExt::tagDanger"
+    ],
+    [
+      "info",
+      "NoteExt::tagInfo"
+    ],
+    [
+      "todo",
+      "NoteExt::tagTodo"
+    ]
+  ],
+  "parserFunctions": []
+}

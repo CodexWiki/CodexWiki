@@ -1,0 +1,11 @@
+# CodexWiki Apache 前置防护
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(?:Settings\.php|router\.php|start\.php|composer\.(?:json|lock)|package(?:-lock)?\.json|README\.md|CHANGELOG\.md|LICENSE|.*\.(?:md|bak|log|sql|sqlite|sqlite3|key|pem|zip|tar|gz|tgz))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_alias.c>
+    RedirectMatch 404 ^/(?:tools|bin|qa|docs|release)(?:/|$)
+</IfModule>

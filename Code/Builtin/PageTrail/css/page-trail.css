@@ -1,0 +1,4 @@
+.cw-trail{font-size:12px;opacity:.75;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cw-trail a{text-decoration:none;border-bottom:1px dotted currentColor}
+.cw-trail-sep{opacity:.5;margin:0 2px}
+.cw-trail-cur{font-weight:600;opacity:.9}

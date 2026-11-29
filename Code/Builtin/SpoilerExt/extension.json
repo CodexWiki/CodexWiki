@@ -1,0 +1,16 @@
+{
+  "name": "SpoilerExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "折叠内容：<spoiler> 点开才显示，适合剧透、长表格、附录",
+  "enabled": true,
+  "tags": [
+    ["spoiler", "SpoilerExt::tagSpoiler"]
+  ],
+  "parserFunctions": [
+    ["spoiler", "SpoilerExt::fnSpoiler"]
+  ],
+  "hooks": []
+}

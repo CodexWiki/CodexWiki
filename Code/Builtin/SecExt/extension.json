@@ -1,0 +1,25 @@
+{
+  "name": "SecExt",
+  "type": "parserhook",
+  "version": "1.0-LTS",
+  "author": "CodexWiki 内核组",
+  "license": "GPL-2.0-or-later",
+  "description": "哈希、指纹片段、安全等级",
+  "enabled": true,
+  "tags": [
+    [
+      "fingerprint",
+      "SecExt::tagFingerprint"
+    ],
+    [
+      "level",
+      "SecExt::tagLevel"
+    ]
+  ],
+  "parserFunctions": [
+    [
+      "hash",
+      "SecExt::fnHash"
+    ]
+  ]
+}
