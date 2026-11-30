@@ -5,9 +5,8 @@ $postId    = (string)($_GET['post'] ?? ($_POST['post'] ?? ''));
 $sourcePage = trim((string)($_GET['page'] ?? ($_POST['page'] ?? '')));
 $lang      = trim((string)($_GET['tlang'] ?? ($_POST['tlang'] ?? '')));
 if ($postId !== '') {
-    http_response_code(404);
-    header('Content-Type: text/plain; charset=utf-8');
-    exit('Not found');
+    header('Location: ?r=home', true, 302);
+    exit;
 }
 $isPage    = $sourcePage !== '';
 
@@ -18,28 +17,14 @@ if ($isPage) {
     }
     $sourceTitle = $sourcePage;
     $sourceBody  = (string)$GLOBALS['driver']->readPage($sourcePage);
-} else {
-    if (!preg_match('/^[a-f0-9]{12}$/', $postId)) {
-        http_response_code(404);
-        exit('Post not found');
-    }
-    $post = cwCommunityReadFile(cwCommunityPostFile($postId));
-    if (!isset($post['id'], $post['title'])) {
-        http_response_code(404);
-        exit('Post not found');
-    }
-    $sourceTitle = (string)$post['title'];
-    $sourceBody  = (string)$post['body'];
 }
 
-$next = $isPage
-    ? linkTo('editloading', ['pagtranslate' => 1, 'page' => $sourcePage, 'tlang' => $lang])
-    : linkTo('editloading', ['posttranslate' => 1, 'post' => $postId, 'tlang' => $lang]);
+$next = linkTo('editloading', ['pagtranslate' => 1, 'page' => $sourcePage, 'tlang' => $lang]);
 if (!isLoggedIn()) { requireLogin($next); }
 
 $langs = (array)($GLOBALS['langs'] ?? []);
 if ($lang !== '' && !isset($langs[$lang])) { $lang = ''; }
-$existing = $lang !== '' ? ($isPage ? cwPageTranslation($sourcePage, $lang, true) : cwCommunityTranslation($postId, $lang, true)) : null;
+$existing = $lang !== '' ? cwPageTranslation($sourcePage, $lang, true) : null;
 $messages = [];
 $content = $existing !== null ? (string)$existing['content'] : '';
 
@@ -58,14 +43,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $messages[] = ['type' => 'error', 'text' => t('posttranslate_too_long', '译文过长（上限 20000 字）。')];
         } else {
             $user = (string)($_SESSION['user'] ?? '匿名');
-            $ok = $isPage
-                ? cwPageSaveTranslation($sourcePage, $lang, $content, $user)
-                : cwCommunitySaveTranslation($postId, $lang, $content, $user);
+            $ok = cwPageSaveTranslation($sourcePage, $lang, $content, $user);
             if ($ok) {
-                codexLog('wordlogs', '补足语言', ($isPage ? $sourcePage : $postId) . ' · ' . $lang);
-                $redirect = $isPage
-                    ? linkTo('posttranslate', ['page' => $sourcePage, 'tlang' => $lang, 'submitted' => 1])
-                    : linkTo('posttranslate', ['post' => $postId, 'tlang' => $lang, 'submitted' => 1]);
+                codexLog('wordlogs', '补足语言', $sourcePage . ' · ' . $lang);
+                $redirect = linkTo('posttranslate', ['page' => $sourcePage, 'tlang' => $lang, 'submitted' => 1]);
                 header('Location: ' . $redirect, true, 303);
                 exit;
             }
@@ -78,8 +59,8 @@ $GLOBALS['pageTitle'] = t('posttranslate_title', '补足语言') . '：' . $sour
 $langLabel = $lang !== '' ? cwTranslationLangLabel($lang) : '';
 $sourceLen = mb_strlen($sourceBody, 'UTF-8');
 $targetLen = mb_strlen($content, 'UTF-8');
-$translations = $isPage ? cwPageTranslations($sourcePage) : cwCommunityTranslations($postId);
-$backUrl = $isPage ? linkTo('home') . '#page-top' : linkTo('home') . '#post-' . $postId;
+$translations = cwPageTranslations($sourcePage);
+$backUrl = linkTo('home') . '#page-top';
 ?>
 <?php require CODEX_ROOT . '/Skins/default/header.php'; ?>
 

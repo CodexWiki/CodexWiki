@@ -103,8 +103,7 @@ file_put_contents($usersFile, json_encode($users));   // 读 → 改 → 写，�
 
 本轮抓到的真实问题不是页面报错，而是“数据文件能被公网直接下载”：
 
-- PHP 内置服务器原先没有带 `router.php` 启动，`/Data/Users/users.json`、`/Data/System/backup.log`、
-  `/Data/Posts/<hash>.json` 全部返回 200，账号哈希、UID 密文、帖子密文可被绕过登录直接拿走。
+- PHP 内置服务器原先没有带 `router.php` 启动，`/Data/Users/users.json`、`/Data/System/backup.log` 等敏感文件全部返回 200，账号哈希、UID 密文可被绕过登录直接拿走。
 - 统一改为 `php -S 127.0.0.1:8110 -t . router.php` 启动，并在 `router.php` 增加
   `X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、控制字符/空字节拒绝。
 - 根 `.htaccess`、`Data/.htaccess`、`Code/.htaccess`、`tools|bin|qa|docs|release/.htaccess`

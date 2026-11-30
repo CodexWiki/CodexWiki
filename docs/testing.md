@@ -9,7 +9,7 @@ php tools/smoke-test.php
 php tools/smoke-test.php https://wiki.example.com
 ```
 
-覆盖首页、Top 榜、所有页面、社区、词条页、登录页、搜索页和安装入口。只发 GET 请求，不写数据。
+覆盖首页、Top 榜、所有页面、词条页、登录页、搜索页和安装入口。只发 GET 请求，不写数据。
 
 ## 2. 干净安装测试
 
@@ -75,7 +75,7 @@ tools/test-upgrade.sh /path/to/旧版.zip
 - 旧配置名迁移：`Settings.php` → `CodexWikiSettings.php` 通过
 - SQLite：建表与 CRUD 通过
 - 统计迁移：文件统计导入 SQLite，浏览/点赞/点赞人读写与切换通过
-- 评论：SQLite/MySQL 页面与社区评论读写、嵌套、点赞、删除子树通过；正式站迁移 506 条
+- 评论：SQLite/MySQL 页面评论读写、嵌套、点赞、删除子树通过；正式站 4 条页面评论
 - 历史迁移：文件历史修订导入 SQLite，原作者、摘要、时间保留
 - MySQL / MariaDB：MariaDB 10.6.23 实机通过 13 项驱动测试与 8 项 HTTP 冒烟，见 `docs/mysql-certification.md`
 - MySQL 8.x 与主从、连接池未实测

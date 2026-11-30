@@ -12,12 +12,9 @@ if (empty($cwPdfRl['ok'])) {
 
 $serverPdf = isset($_GET['server']) && (string)$_GET['server'] === '1';
 if (array_key_exists('post', $_GET)) {
-    http_response_code(404);
-    header('Content-Type: text/plain; charset=utf-8');
-    exit('Not found');
+    header('Location: ?r=home', true, 302);
+    exit;
 }
-$postId = '';
-$postId = preg_replace('/[^a-f0-9]/', '', strtolower((string)($_GET['post'] ?? '')));
 $pageTitleRaw = trim((string)($_GET['page'] ?? ''));
 if ($pageTitleRaw === '') { $pageTitleRaw = '首页'; }
 
@@ -26,51 +23,7 @@ $body = '';
 $commentsHtml = '';
 $commentTotal = 0;
 
-if ($postId !== '' && strlen($postId) === 12) {
-    require_once CODEX_ROOT . '/Code/community.php';
-    $post = cwCommunityReadFile(cwCommunityPostFile($postId));
-    if (empty($post['id'])) {
-        http_response_code(404);
-        header('Content-Type: text/html; charset=utf-8');
-        echo '<!doctype html><meta charset="utf-8"><title>PDF</title><p>帖子不存在。</p>';
-        exit;
-    }
-    $title = (string)($post['title'] ?? '社区帖子');
-    $body = (string)($post['body'] ?? '');
-    $rootPage = cwCommunityCommentsRootPage($postId, 0, 10);
-    $commentTotal = (int)($rootPage['total'] ?? 0);
-    $list = (array)($rootPage['comments'] ?? []);
-    $byParent = [];
-    foreach ($list as $c) { $byParent[(int)($c['parent'] ?? 0)][] = $c; }
-    foreach ($byParent as &$group) {
-        usort($group, static fn($a, $b) => (int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0));
-    }
-    unset($group);
-
-    $renderComments = function (int $parent, int $depth) use (&$renderComments, $byParent): string {
-        if ($depth > 6 || empty($byParent[$parent])) { return ''; }
-        $html = '<ul class="cw-pdf-comments' . ($depth > 0 ? ' is-nested' : '') . '">';
-        foreach ($byParent[$parent] as $c) {
-            $likes = is_array($c['likes'] ?? null) ? count($c['likes']) : 0;
-            $html .= '<li class="cw-pdf-comment">'
-                   . '<div class="cw-pdf-comment-head"><strong>' . h((string)($c['author'] ?? '匿名')) . '</strong>'
-                   . ' <span>' . h(date('Y-m-d H:i', (int)($c['time'] ?? 0))) . '</span>'
-                   . ($likes > 0 ? ' <span>· 赞 ' . $likes . '</span>' : '')
-                   . '</div><div class="cw-pdf-comment-text">' . nl2br(h((string)($c['text'] ?? ''))) . '</div>'
-                   . $renderComments((int)($c['id'] ?? 0), $depth + 1)
-                   . '</li>';
-        }
-        return $html . '</ul>';
-    };
-
-    if ($list !== []) {
-        $commentsHtml = '<section class="cw-pdf-comment-section"><h2>评论区</h2>'
-                      . '<p class="cw-pdf-comment-note">显示前 10 条主评论及其楼中楼'
-                      . ($commentTotal > 10 ? '，共 ' . $commentTotal . ' 条主评论' : '') . '。</p>'
-                      . $renderComments(0, 0) . '</section>';
-    }
-} else {
-    try {
+try {
         $body = (string)$GLOBALS['driver']->readPage($title);
     } catch (Throwable $e) {
         $body = '';
