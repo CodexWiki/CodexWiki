@@ -393,7 +393,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $allOk && $done === false) {
                 'Data/Images', 'Data/Images/thumb', 'Data/Revisions/Wikiword', 'Data/Revisions/history',
                 'Data/Logs/Serverlogs', 'Data/Logs/wordlogs', 'Data/Cache/olddata', 'Data/Cache/oldlogs',
                 'Data/Index/Wikiword', 'Data/Users/UserSettings', 'Data/Users/BanUserLog',
-                'Data/Protection', 'Data/Watchlist', 'Data/Reactions', 'Data/Posts',
+                'Data/Protection', 'Data/Watchlist', 'Data/Reactions',
                 'Data/Blocklist', 'Data/Stats', 'Data/RateLimit', 'Data/Quantum', 'Data/Avatars',
                 'Data/Branding', 'Data/Locks', 'Data/Keys', 'Data/Users/Devices',
             ];
