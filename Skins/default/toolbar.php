@@ -50,7 +50,6 @@ $toolLink = function (string $r, array $p = [], string $label = '') use ($route)
             if (!empty($_GET['post'])) { $cwPdfParams['post'] = (string)$_GET['post']; }
             ?>
             <?= $toolLink('pdf', $cwPdfParams, t('toolbar_pdf', 'PDF')) ?>
-            <?= $toolLink('community', [], t('community_title', '社区帖子')) ?>
             <?= $toolLink('recent', [], ($lang['recent'] ?? '近期变更')) ?>
             <?= $toolLink('allpages', [], ($lang['allpages'] ?? '所有页面')) ?>
             <li><a href="<?= h('?r=top') ?>"<?= $route === 'top' ? ' class="is-active"' : '' ?>><img class="cw-metric-icon" src="resources/metrics/top.svg" alt=""><?= h(t('toolbar_top', 'Top 榜')) ?></a></li>
