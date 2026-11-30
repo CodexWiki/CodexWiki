@@ -1,7 +1,7 @@
 <?php
 global $cfg, $driver, $hooks;
 require_once CODEX_ROOT . '/Code/engagement.php';
-require_once CODEX_ROOT . '/Code/community.php';
+require_once CODEX_ROOT . '/Code/translations.php';
 require_once CODEX_ROOT . '/Code/comments_home.php';
 
 $GLOBALS['pageTitle'] = t('home', '首页');
@@ -30,7 +30,7 @@ $__homeMe = isLoggedIn() ? (string)($_SESSION['user'] ?? '') : '';
 $__homeMine = (string)($__homeRx['voters'][$__homeMe] ?? '');
 require CODEX_ROOT . '/Skins/default/header.php'; ?>
 
-<div class="mw-page-title" id="page-top"><span class="mw-title-text"><?= h(t('home', '首页')) ?><?php if ($__pageTr !== null): ?><span class="cw-post-lang-badge cw-page-lang-badge"><?= h(cwCommunityLangLabel($GLOBALS['cwPageViewLang'])) ?></span><?php endif; ?></span><span class="mw-title-views"><img class="cw-metric-icon" src="resources/metrics/view.svg" alt="">观看人数 <?= number_format($__homeViews) ?></span></div>
+<div class="mw-page-title" id="page-top"><span class="mw-title-text"><?= h(t('home', '首页')) ?><?php if ($__pageTr !== null): ?><span class="cw-post-lang-badge cw-page-lang-badge"><?= h(cwTranslationLangLabel($GLOBALS['cwPageViewLang'])) ?></span><?php endif; ?></span><span class="mw-title-views"><img class="cw-metric-icon" src="resources/metrics/view.svg" alt="">观看人数 <?= number_format($__homeViews) ?></span></div>
 
 <?= cwArticleTabs($page, true) ?>
 

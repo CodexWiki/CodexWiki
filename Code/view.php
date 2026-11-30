@@ -1,7 +1,7 @@
 <?php
 require_once CODEX_ROOT . '/Code/pagestats.php';
 require_once CODEX_ROOT . '/Code/engagement.php';
-require_once CODEX_ROOT . '/Code/community.php';
+require_once CODEX_ROOT . '/Code/translations.php';
 require_once CODEX_ROOT . '/Code/comments_home.php';
 global $cfg, $driver, $hooks, $page;
 

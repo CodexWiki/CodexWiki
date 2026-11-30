@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once CODEX_ROOT . '/Code/community.php';
+require_once CODEX_ROOT . '/Code/translations.php';
 
 if (!can('moderate')) {
     http_response_code(403);
@@ -61,7 +61,7 @@ $viewLink = $type === 'page'
     : linkTo('home', ['ppost' => $target, 'plang' => $lang]) . '#post-' . $target;
 ?>
 <fieldset class="cw-transreview-item<?= $focus !== '' && $focus === (string)$id ? ' is-focus' : '' ?>" id="review-<?= h((string)$id) ?>">
-  <legend class="cw-transreview-legend"><?= h($type === 'page' ? t('transreview_page', '页面') : t('transreview_post', '帖子')) ?> · <?= h(cwCommunityLangLabel($lang)) ?> · <?= h($submitter) ?></legend>
+  <legend class="cw-transreview-legend"><?= h($type === 'page' ? t('transreview_page', '页面') : t('transreview_post', '帖子')) ?> · <?= h(cwTranslationLangLabel($lang)) ?> · <?= h($submitter) ?></legend>
   <div class="cw-transreview-head">
     <strong><?= h($title) ?></strong>
     <span class="cw-transreview-meta"><?= h(date('Y-m-d H:i', (int)($item['time'] ?? 0))) ?></span>

@@ -405,7 +405,6 @@ function cwCommentsDbImportFiles(): array
     $dbDriver = (string)($GLOBALS['cfg']['driver'] ?? '');
     $GLOBALS['cfg']['driver'] = 'file';
     require_once __DIR__ . '/comments_home.php';
-    require_once __DIR__ . '/community.php';
 
     $stats = ['skipped' => false, 'reason' => '', 'pages' => 0, 'page_rows' => 0, 'posts' => 0, 'post_rows' => 0];
     try {

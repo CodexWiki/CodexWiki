@@ -1,5 +1,5 @@
 <?php
-require_once CODEX_ROOT . '/Code/community.php';
+require_once CODEX_ROOT . '/Code/translations.php';
 
 $postId    = (string)($_GET['post'] ?? ($_POST['post'] ?? ''));
 $sourcePage = trim((string)($_GET['page'] ?? ($_POST['page'] ?? '')));
@@ -75,7 +75,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 }
 
 $GLOBALS['pageTitle'] = t('posttranslate_title', '补足语言') . '：' . $sourceTitle;
-$langLabel = $lang !== '' ? cwCommunityLangLabel($lang) : '';
+$langLabel = $lang !== '' ? cwTranslationLangLabel($lang) : '';
 $sourceLen = mb_strlen($sourceBody, 'UTF-8');
 $targetLen = mb_strlen($content, 'UTF-8');
 $translations = $isPage ? cwPageTranslations($sourcePage) : cwCommunityTranslations($postId);

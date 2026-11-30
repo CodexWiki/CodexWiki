@@ -1295,7 +1295,7 @@ function cwArticleTabs(string $page, bool $isHome = false): string
     if ($author !== '') {
         if ($authors !== []) {
             $lang = (string)($translation['lang'] ?? '');
-            $langLabel = $lang !== '' && function_exists('cwCommunityLangLabel') ? cwCommunityLangLabel($lang) : $lang;
+            $langLabel = $lang !== '' && function_exists('cwTranslationLangLabel') ? cwTranslationLangLabel($lang) : $lang;
             $label = t('translation_author', '翻译作者') . '：' . implode('、', $authors)
                 . ($langLabel !== '' ? '（' . $langLabel . '）' : '');
         } else {
