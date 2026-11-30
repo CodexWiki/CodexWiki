@@ -883,8 +883,9 @@ switch ($route) {
         require CODEX_ROOT . '/Code/webauthn_api.php';
         break;
     case 'community':
-        require CODEX_ROOT . '/Code/community_page.php';
-        break;
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=utf-8');
+        exit('Not found');
     case 'home':
         require CODEX_ROOT . '/Code/home.php';
         break;

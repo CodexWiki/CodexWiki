@@ -11,6 +11,12 @@ if (empty($cwPdfRl['ok'])) {
 }
 
 $serverPdf = isset($_GET['server']) && (string)$_GET['server'] === '1';
+if (array_key_exists('post', $_GET)) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Not found');
+}
+$postId = '';
 $postId = preg_replace('/[^a-f0-9]/', '', strtolower((string)($_GET['post'] ?? '')));
 $pageTitleRaw = trim((string)($_GET['page'] ?? ''));
 if ($pageTitleRaw === '') { $pageTitleRaw = '首页'; }

@@ -4,6 +4,11 @@ require_once CODEX_ROOT . '/Code/community.php';
 $postId    = (string)($_GET['post'] ?? ($_POST['post'] ?? ''));
 $sourcePage = trim((string)($_GET['page'] ?? ($_POST['page'] ?? '')));
 $lang      = trim((string)($_GET['tlang'] ?? ($_POST['tlang'] ?? '')));
+if ($postId !== '') {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Not found');
+}
 $isPage    = $sourcePage !== '';
 
 if ($isPage) {
