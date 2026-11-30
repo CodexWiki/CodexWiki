@@ -596,38 +596,6 @@ function cwDeviceLabel(string $ua): string
 }
 
 
-function cwRequireHardware(?string $user = null): bool
-{
-    global $cfg;
-    $policy = strtolower((string)($cfg['security']['hardware_policy'] ?? 'optional'));
-    if (!in_array($policy, ['optional', 'bound_only', 'strict'], true)) {
-        $policy = 'optional';
-    }
-
-    
-    if ($user !== null && $user !== '' && function_exists('prefsLoad')) {
-        $p = prefsLoad($user);
-        $pol = (string)($p['hw_policy'] ?? 'inherit');
-        if ($pol === 'on') { return true; }
-        
-        if ($pol === 'off' && $policy === 'optional') { return false; }
-    }
-
-    if ($policy === 'optional') { return false; }
-
-    $site = (bool)($cfg['security']['require_hardware'] ?? false);
-    if (!$site) { return false; }
-
-    if ($policy === 'strict') { return true; }
-
-    
-    if ($user !== null && $user !== '' && function_exists('codexUsers')) {
-        $u = codexUsers()[$user] ?? [];
-        return !empty($u['webauthn']);
-    }
-    return false;
-}
-
 function cwRecoveryNormalize(string $code): string
 {
     return (string)preg_replace('/\D/', '', $code);

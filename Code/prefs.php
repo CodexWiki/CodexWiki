@@ -26,7 +26,6 @@ function prefsDefaults(): array
         'datefmt'    => 'ymd',
 
         
-        'hw_policy'  => 'inherit',
     ];
 }
 
@@ -72,7 +71,6 @@ function prefsSave(string $user, array $in): array
         'fontsize'  => ['small', 'normal', 'large'],
         'editor'    => ['wikitext', 'toolbar'],
         'datefmt'   => ['ymd', 'cn'],
-        'hw_policy' => ['inherit', 'on', 'off'],
     ];
     foreach ($enums as $k => $allowed) {
         $v = (string)($in[$k] ?? '');

@@ -44,7 +44,6 @@ $sectionFields = [
     'rc'         => ['rcdays', 'rclimit', 'rchidemion'],
     'search'     => ['searchlimit', 'searchhl'],
     'misc'       => ['datefmt'],
-    'security'   => ['hw_policy'],
 ];
 
 $checkboxes = ['watchauto', 'edithelp', 'rchidemion', 'searchhl'];

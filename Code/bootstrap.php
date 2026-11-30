@@ -243,7 +243,6 @@ $GLOBALS['cwTickCookieName'] = $cwTickName;
 
 require_once CODEX_ROOT . '/Code/bignum.php';
 require_once CODEX_ROOT . '/Code/ecc.php';
-require_once CODEX_ROOT . '/Code/webauthn.php';
 require_once CODEX_ROOT . '/Code/security.php';
 require_once CODEX_ROOT . '/Code/pwclient.php';
 require_once CODEX_ROOT . '/Code/crypto.php';
@@ -377,10 +376,7 @@ $__legacyQuery = isset($_GET['oldid']) || isset($_GET['useskin']) || isset($_GET
     || (isset($_GET['r']) && str_starts_with((string)$_GET['r'], 'Special:'))
     || (isset($_GET['page']) && !isset($_GET['r']) && !isset($_GET['title']));
 if ($__legacyQuery) {
-    http_response_code(410);
-    header('Content-Type: text/plain; charset=UTF-8');
-    header('Cache-Control: no-store');
-    echo '这个旧接口已经停用，请使用站内新页面。';
+    header('Location: ?r=home', true, 302);
     exit;
 }
 require_once CODEX_ROOT . '/Code/remember.php';
@@ -444,7 +440,7 @@ if ((defined('CODEX_API') && CODEX_API) || (defined('CODEX_INSTALL') && CODEX_IN
 }
 
 
-if (!headers_sent() && (($_GET['r'] ?? '') !== 'webauthn')) {
+if (!headers_sent()) {
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
     header('Pragma: no-cache');
 }
@@ -552,11 +548,15 @@ $route = trim((string)($_GET['r'] ?? ''));
 if ($route === '') { $route = 'home'; }
 
 $route = strtolower($route);
+if (in_array($route, ['community', 'webauthn'], true)) {
+    header('Location: ?r=home', true, 302);
+    exit;
+}
 $page  = trim((string)($_GET['page'] ?? ''));
 if ($page === '') { $page = '首页'; }
 
 
-$cwWriteGateRoutes = ['edit', 'upload', 'register', 'move', 'import', 'protect', 'delete', 'account', 'settings', 'avatar', 'webauthn', 'keybackup'];
+$cwWriteGateRoutes = ['edit', 'upload', 'register', 'move', 'import', 'protect', 'delete', 'account', 'settings', 'avatar', 'keybackup'];
 $cwIsSuspect = (bool)($GLOBALS['cwSuspect'] ?? false);
 $cwWriteBlocked = $cwIsSuspect || cwBrowserEnvBlocksWrite();
 if ($cwWriteBlocked && in_array($route, $cwWriteGateRoutes, true)) {
@@ -590,7 +590,6 @@ $cwRateRules = [
     'login'      => [30,  300],
     'recovery'   => [10,  300],
     'register'   => [10,  600],
-    'webauthn'   => [40,  60],
     
     'selfcheck'  => [15,  60],
     'syntaxajax' => [60,  60],
@@ -622,7 +621,7 @@ if ($route === 'reindex' && strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'G
 }
 
 
-$cwApiRoutes = ['selfcheck','syntaxajax','webauthn','diff','export','import','assets','health','version','sitemap'];
+$cwApiRoutes = ['selfcheck','syntaxajax','diff','export','import','assets','health','version','sitemap'];
 $cwIsApi = in_array($route, $cwApiRoutes, true);
 
 $cwMethod = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -644,7 +643,7 @@ if ($cwMethod === 'POST') {
     $cwCtOk = $cwCt === ''
         || strpos($cwCt, 'application/x-www-form-urlencoded') !== false
         || strpos($cwCt, 'multipart/form-data') !== false;
-    if (!$cwCtOk && in_array($route, ['webauthn', 'selfcheck'], true)
+    if (!$cwCtOk && in_array($route, ['selfcheck'], true)
         && strpos($cwCt, 'application/json') !== false) {
         $cwCtOk = true;
     }
@@ -714,7 +713,7 @@ if ($cwMethod === 'POST') {
         requireLogin(cwSafeRefererNext());
     }
 
-    if (!in_array($route, ['selfcheck', 'webauthn', 'captcha'], true) && !csrfCheck()) {
+    if (!in_array($route, ['selfcheck', 'captcha'], true) && !csrfCheck()) {
         
         require_once __DIR__ . '/blocklist.php';
         $cwIpFail = cwClientIp();
@@ -743,9 +742,8 @@ $cwLegacyExempt = ($cwRouteLc === 'captcha' && $cwLegacyAction === 'check')
 if (($cwLegacyAction !== '' && !$cwLegacyExempt)
     || isset($_GET['oldid']) || isset($_GET['veaction'])
     || isset($_GET['useskin']) || isset($_GET['uselang'])) {
-    http_response_code(410);
-    header('Content-Type: text/plain; charset=utf-8');
-    exit('这个旧接口已经停用。请使用站内页面：查看走 ?r=view&page=标题，编辑走 ?r=edit&page=标题。');
+    header('Location: ?r=home', true, 302);
+    exit;
 }
 
 
@@ -879,13 +877,6 @@ switch ($route) {
     case 'pdf':
         require CODEX_ROOT . '/Code/pdf.php';
         break;
-    case 'webauthn':
-        require CODEX_ROOT . '/Code/webauthn_api.php';
-        break;
-    case 'community':
-        http_response_code(404);
-        header('Content-Type: text/plain; charset=utf-8');
-        exit('Not found');
     case 'home':
         require CODEX_ROOT . '/Code/home.php';
         break;

@@ -363,9 +363,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $allOk && $done === false) {
              . "        'trusted_proxies' => ['127.0.0.1', '::1'],\n"
              . "        'default_lang' => " . var_export($lang, true) . ",\n"
              . $driverBlock
-             . "        'security' => [\n"
-             . "            'require_hardware' => false,\n"
-             . "        ],\n"
              . "        'atrest' => [\n"
              . "            'enabled' => " . ($atrestOn ? 'true' : 'false') . ",\n"
              . "        ],\n"
