@@ -1,10 +1,9 @@
 <?php
 require_once CODEX_ROOT . '/Code/translations.php';
 
-$postId    = (string)($_GET['post'] ?? ($_POST['post'] ?? ''));
 $sourcePage = trim((string)($_GET['page'] ?? ($_POST['page'] ?? '')));
 $lang      = trim((string)($_GET['tlang'] ?? ($_POST['tlang'] ?? '')));
-if ($postId !== '') {
+if (isset($_GET['post']) || isset($_POST['post'])) {
     header('Location: ?r=home', true, 302);
     exit;
 }
@@ -85,7 +84,7 @@ $backUrl = linkTo('home') . '#page-top';
 <div class="mw-notice"><div><?= h(t('posttranslate_choose', '先选择要补足的语言，再进入翻译编辑器。')) ?></div></div>
 <form method="get" class="cw-posttranslate-langform">
     <input type="hidden" name="r" value="posttranslate">
-    <?php if ($isPage): ?><input type="hidden" name="page" value="<?= h($sourcePage) ?>"><?php else: ?><input type="hidden" name="post" value="<?= h($postId) ?>"><?php endif; ?>
+    <input type="hidden" name="page" value="<?= h($sourcePage) ?>">
     <label for="cw-pt-lang-search"><strong><?= h(t('posttranslate_language', '目标语言')) ?></strong></label>
     <div class="mw-btn-row" style="margin-top:8px;">
         <input class="mw-input" id="cw-pt-lang-search" type="search" placeholder="<?= h(t('posttranslate_search', '搜索语言')) ?>" autocomplete="off">
@@ -124,7 +123,7 @@ $backUrl = linkTo('home') . '#page-top';
 <?php else: ?>
 <div class="cw-posttranslate-head">
     <span><?= h(t('posttranslate_target', '翻译为')) ?>：<strong><?= h($langLabel) ?></strong></span>
-    <a href="<?= h($isPage ? linkTo('posttranslate', ['page' => $sourcePage]) : linkTo('posttranslate', ['post' => $postId])) ?>"><?= h(t('posttranslate_change_lang', '换语言')) ?></a>
+    <a href="<?= h(linkTo('posttranslate', ['page' => $sourcePage])) ?>"><?= h(t('posttranslate_change_lang', '换语言')) ?></a>
     <a href="<?= h($backUrl) ?>"><?= h(t('posttranslate_back', '返回')) ?></a>
 </div>
 
@@ -139,7 +138,7 @@ $backUrl = linkTo('home') . '#page-top';
 
 <form method="post" action="<?= h(linkTo('posttranslate')) ?>" id="cw-posttranslate-form">
     <?= csrfField() ?>
-    <?php if ($isPage): ?><input type="hidden" name="page" value="<?= h($sourcePage) ?>"><?php else: ?><input type="hidden" name="post" value="<?= h($postId) ?>"><?php endif; ?>
+    <input type="hidden" name="page" value="<?= h($sourcePage) ?>">
     <input type="hidden" name="tlang" value="<?= h($lang) ?>">
     <fieldset class="mw-fieldset">
     <legend><?= h(t('posttranslate_title', '补足语言')) ?><?= $langLabel !== '' ? ' · ' . h($langLabel) : '' ?></legend>
@@ -157,7 +156,7 @@ $backUrl = linkTo('home') . '#page-top';
     <textarea class="mw-textarea with-toolbar" name="content" id="editor" rows="18" spellcheck="false" placeholder="<?= h(t('posttranslate_placeholder', '在这里翻译全文，保留原有的 Wiki 标记。')) ?>"><?= h($content) ?></textarea>
     <div class="mw-btn-row" style="margin-top:10px;">
         <button type="submit" class="mw-btn mw-btn-primary"><?= h(t('posttranslate_save', '保存译文')) ?></button>
-        <span class="mw-cell-note"><?= h(t('posttranslate_save_hint', '保存后帖子会立刻增加这个语言入口。')) ?></span>
+        <span class="mw-cell-note"><?= h(t('posttranslate_save_hint', '保存后会立刻增加这个语言入口。')) ?></span>
     </div>
     </fieldset>
 </form>
