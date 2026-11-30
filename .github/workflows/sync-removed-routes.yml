@@ -1,0 +1,96 @@
+name: sync-removed-routes
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-removed-routes.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          for p in ['Code/webauthn.php', 'Code/webauthn_api.php']:
+              f = Path(p)
+              if f.exists():
+                  f.unlink()
+
+          p = Path('Code/bootstrap.php')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace("require_once CODEX_ROOT . '/Code/webauthn.php';\n", '')
+
+          if "    case 'community':" in s:
+              a = s.index("    case 'community':")
+              b = s.index("    case 'home':", a)
+              s = s[:a] + s[b:]
+          if "    case 'webauthn':" in s:
+              a = s.index("    case 'webauthn':")
+              b = s.index("    case 'home':", a)
+              s = s[:a] + s[b:]
+
+          s = s.replace("if (!headers_sent() && (($_GET['r'] ?? '') !== 'webauthn')) {", "if (!headers_sent()) {")
+          s = s.replace("'avatar', 'webauthn', 'keybackup'];", "'avatar', 'keybackup'];")
+          s = s.replace("    'webauthn'   => [40,  60],\n", '')
+          s = s.replace("$cwApiRoutes = ['selfcheck','syntaxajax','webauthn','diff'", "$cwApiRoutes = ['selfcheck','syntaxajax','diff'")
+          s = s.replace("in_array($route, ['webauthn', 'selfcheck'], true)", "in_array($route, ['selfcheck'], true)")
+          s = s.replace("in_array($route, ['selfcheck', 'webauthn', 'captcha'], true)", "in_array($route, ['selfcheck', 'captcha'], true)")
+
+          anchor = "$route = strtolower($route);\n$page  = trim((string)($_GET['page'] ?? ''));"
+          redirects = "$route = strtolower($route);\nif (in_array($route, ['community', 'webauthn'], true)) {\n    header('Location: ?r=home', true, 302);\n    exit;\n}\n$page  = trim((string)($_GET['page'] ?? ''));"
+          if anchor in s:
+              s = s.replace(anchor, redirects, 1)
+
+          old = """    http_response_code(410);\n    header('Content-Type: text/plain; charset=UTF-8');\n    header('Cache-Control: no-store');\n    echo '这个旧接口已经停用，请使用站内新页面。';\n    exit;"""
+          if old in s:
+              s = s.replace(old, "    header('Location: ?r=home', true, 302);\n    exit;", 1)
+
+          old2 = """    http_response_code(410);\n    header('Content-Type: text/plain; charset=utf-8');\n    exit('这个旧接口已经停用。请使用站内页面：查看走 ?r=view&page=标题，编辑走 ?r=edit&page=标题。');"""
+          if old2 in s:
+              s = s.replace(old2, "    header('Location: ?r=home', true, 302);\n    exit;", 1)
+
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('Code/security.php')
+          s = p.read_text(encoding='utf-8')
+          if 'function cwRequireHardware(' in s:
+              a = s.index('function cwRequireHardware(')
+              b = s.index('function cwRecoveryNormalize(', a)
+              s = s[:a] + s[b:]
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('Code/prefs.php')
+          s = p.read_text(encoding='utf-8')
+          s = '\n'.join(l for l in s.splitlines() if 'hw_policy' not in l)
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('Code/settings.php')
+          s = p.read_text(encoding='utf-8')
+          s = '\n'.join(l for l in s.splitlines() if "['hw_policy']" not in l)
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('Code/install.php')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace("             . \"        'security' => [\\n\"\n             . \"            'require_hardware' => false,\\n\"\n             . \"        ],\\n\"\n", '')
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('Code/ui_extra_data.php')
+          s = p.read_text(encoding='utf-8')
+          s = '\n'.join(l for l in s.splitlines() if '硬件密钥' not in l and 'hardware-key policy' not in l and 'hardware key' not in l)
+          p.write_text(s, encoding='utf-8')
+
+          print('sync complete')
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Remove retired WebAuthn and community routes'
+          git push
