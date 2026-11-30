@@ -1,7 +1,7 @@
 <?php
 /**
  * 安装后自动建立的初始页面。
- * 这些页面是首页页脚的固定入口，缺一个就会在全新安装后出现 404。
+ * 隐私、免责声明、使用条款是页脚固定入口；关于页不再自动创建，留给管理员按需建立。
  * 标题按安装时选择的界面语言取页脚键；正文优先读取 Languages/default_pages.json
  * 中该语言的模板，简体中文优先使用 zh-hans/home，其他没有模板的语言回退英文通用模板。
  */
@@ -19,14 +19,14 @@ function cwInstallHomeBody(string $siteName, string $siteUrl, string $lang): ?st
         }
         return null; // 中文站保留安装程序里的完整首页说明。
     }
-    $pages = cwInstallDefaultPages($siteName, $siteUrl, $lang);
+    $pages = cwInstallDefaultPages($siteName, $siteUrl, $lang, true);
     if ($pages) {
         return (string)reset($pages);
     }
     return null;
 }
 
-function cwInstallDefaultPages(string $siteName, string $siteUrl, string $lang = 'zh-hans'): array
+function cwInstallDefaultPages(string $siteName, string $siteUrl, string $lang = 'zh-hans', bool $includeAbout = false): array
 {
     $siteName = trim(preg_replace('/[\[\]{}\r\n]+/u', '', $siteName) ?? '');
     if ($siteName === '') { $siteName = 'CodexWiki'; }
@@ -50,32 +50,37 @@ function cwInstallDefaultPages(string $siteName, string $siteUrl, string $lang =
     $dpAll = is_file($dpFile) ? json_decode((string)@file_get_contents($dpFile), true) : null;
     $dp = is_array($dpAll) && isset($dpAll[$lang]) && is_array($dpAll[$lang]) ? $dpAll[$lang] : null;
     if ($dp !== null) {
-        $need = ['about', 'privacy', 'disclaimer', 'terms'];
-            $ok = true;
+        $need = $includeAbout
+            ? ['about', 'privacy', 'disclaimer', 'terms']
+            : ['privacy', 'disclaimer', 'terms'];
+        $ok = true;
+        foreach ($need as $k) {
+            if (!isset($dp[$k]) || !is_string($dp[$k]) || trim($dp[$k]) === '') { $ok = false; break; }
+        }
+        if ($ok) {
             foreach ($need as $k) {
-                if (!isset($dp[$k]) || !is_string($dp[$k]) || trim($dp[$k]) === '') { $ok = false; break; }
+                // NLLB 偶尔会吃掉占位符里的一个 @，这里按占位符形态统一还原，避免正文露出模板标记。
+                $dp[$k] = preg_replace_callback('/@+SITE_NAME@+/u', static fn() => $siteName, $dp[$k]) ?? $dp[$k];
+                $dp[$k] = preg_replace_callback('/@+SITE_URL@+/u', static fn() => $siteUrl, $dp[$k]) ?? $dp[$k];
+                $dp[$k] = str_replace(
+                    ['@@SITE_NAME@@', '@@SITE_URL@@', '@@SITE_NAME@@@', '@@SITE_URL@@@'],
+                    [$siteName, $siteUrl, $siteName, $siteUrl],
+                    $dp[$k]
+                );
             }
-            if ($ok) {
-                foreach ($need as $k) {
-                    // NLLB 偶尔会吃掉占位符里的一个 @，这里按占位符形态统一还原，避免正文露出模板标记。
-                    $dp[$k] = preg_replace_callback('/@+SITE_NAME@+/u', static fn() => $siteName, $dp[$k]) ?? $dp[$k];
-                    $dp[$k] = preg_replace_callback('/@+SITE_URL@+/u', static fn() => $siteUrl, $dp[$k]) ?? $dp[$k];
-                    $dp[$k] = str_replace(
-                        ['@@SITE_NAME@@', '@@SITE_URL@@', '@@SITE_NAME@@@', '@@SITE_URL@@@'],
-                        [$siteName, $siteUrl, $siteName, $siteUrl],
-                        $dp[$k]
-                    );
-                }
-                if (stripos($dp['about'], $siteName) === false) {
-                    $dp['about'] = $siteName . "\n\n" . $dp['about'];
-                }
-                return [
-                    $pick('footer_about', 'About CodexWiki')  => $dp['about'],
-                    $pick('footer_privacy', 'Privacy policy') => $dp['privacy'],
-                    $pick('footer_disclaimer', 'Disclaimer')  => $dp['disclaimer'],
-                    $pick('footer_terms', 'Terms of use')     => $dp['terms'],
-                ];
+            if ($includeAbout && stripos($dp['about'], $siteName) === false) {
+                $dp['about'] = $siteName . "\n\n" . $dp['about'];
             }
+            $pages = [
+                $pick('footer_privacy', 'Privacy policy') => $dp['privacy'],
+                $pick('footer_disclaimer', 'Disclaimer')  => $dp['disclaimer'],
+                $pick('footer_terms', 'Terms of use')     => $dp['terms'],
+            ];
+            if ($includeAbout) {
+                $pages = [$pick('footer_about', 'About CodexWiki') => $dp['about']] + $pages;
+            }
+            return $pages;
+        }
     }
 
     if ($zhScript) {
@@ -250,10 +255,13 @@ The CodexWiki engine is released under GNU GPL v3; the binding terms are in the 
 CWMD;
     }
 
-    return [
-        $pick('footer_about', 'About CodexWiki')  => $about,
+    $pages = [
         $pick('footer_privacy', 'Privacy policy') => $privacy,
         $pick('footer_disclaimer', 'Disclaimer')  => $disclaimer,
         $pick('footer_terms', 'Terms of use')     => $terms,
     ];
+    if ($includeAbout) {
+        $pages = [$pick('footer_about', 'About CodexWiki') => $about] + $pages;
+    }
+    return $pages;
 }
