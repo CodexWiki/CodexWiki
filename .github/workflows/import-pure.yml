@@ -1,8 +1,6 @@
 name: Import pure edition
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +8,6 @@ permissions:
 
 jobs:
   import:
-    if: ${{ !contains(github.event.head_commit.message || '', '[skip import]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
