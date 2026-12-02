@@ -1,5 +1,7 @@
 # CodexWiki
 
+[![CodexWiki 16 项能力全功能详述](https://aka.doubaocdn.com/s/Ncluj6ZFUW)](https://codexwiki.github.io/promo.html)
+
 轻量、可加密、文件优先的 PHP Wiki 引擎。  
 A lightweight, encryptable, file-first PHP wiki engine.
 
@@ -13,6 +15,7 @@ This repository ships the pure edition only. The enterprise edition is not publi
 
 ## 快速入口 / Quick links
 
+- 宣传图 / Promo: [codexwiki.github.io/promo.html](https://codexwiki.github.io/promo.html)
 - 安装 / Install: `install.php`
 - 统一 API / Unified API: `/api.php`
 - API 文档 / API docs: [docs/api.md](docs/api.md)
