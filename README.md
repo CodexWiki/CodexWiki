@@ -8,6 +8,13 @@ A lightweight, encryptable, file-first PHP wiki engine.
 本仓库只放纯净版源码，企业版不公开。  
 This repository ships the pure edition only. The enterprise edition is not published.
 
+## 下载 / Download
+
+GitHub Releases 暂未建立，直接下载纯净版：
+
+- [CodexWiki 1.0.0-beta.53 纯净版 ZIP](https://aka.doubaocdn.com/s/JqSatvUu2O)
+- [SHA512 校验文件](https://aka.doubaocdn.com/s/cjRWyMEmdN)
+
 ## 文档 / Documentation
 
 - [中文说明 / Chinese README](README.zh-CN.md)
